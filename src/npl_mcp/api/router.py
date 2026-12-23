@@ -73,33 +73,44 @@ async def health_check() -> dict:
         report["database"] = {"status": "unavailable", "message": str(exc)}
 
     # ── llm api (report key `litellm` kept for the frontend contract) ────
-    llm_url = os.environ.get("NPL_LLM_BASE_URL", "").strip()
-    if not llm_url:
+    # Resolve the lane through the meta-tools client's own resolvers so the
+    # probe and the client can never disagree about base URL or key.
+    try:
+        from npl_mcp.meta_tools import llm_client
+    except Exception:
+        llm_client = None
+
+    base_url = llm_client.get_base_url() if llm_client else ""
+    api_key = llm_client.get_api_key() if llm_client else ""
+    if not api_key:
         report["litellm"] = {"status": "not_configured"}
     else:
         try:
             import httpx
             t0 = time.monotonic()
             async with httpx.AsyncClient(timeout=2.0) as client:
-                resp = await client.get(f"{llm_url}/models")
+                resp = await client.get(
+                    f"{base_url}/models",
+                    headers={"Authorization": f"Bearer {api_key}"},
+                )
             latency_ms = round((time.monotonic() - t0) * 1000, 2)
-            if resp.status_code < 500:
+            if resp.is_success:
                 report["litellm"] = {
                     "status": "ok",
-                    "url": llm_url,
+                    "url": base_url,
                     "latency_ms": latency_ms,
                 }
             else:
                 report["litellm"] = {
                     "status": "unavailable",
-                    "url": llm_url,
+                    "url": base_url,
                     "message": f"HTTP {resp.status_code}",
                 }
         except Exception as exc:
             report["litellm"] = {
                 "status": "unavailable",
-                "url": llm_url,
-                "message": str(exc),
+                "url": base_url,
+                "message": type(exc).__name__,
             }
 
     # ── catalog ──────────────────────────────────────────────────────────
