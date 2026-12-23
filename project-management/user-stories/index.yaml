@@ -143,6 +143,21 @@ epics:
       - US-112
       - US-113
       - US-114
+  - name: Conventions Site Rework
+    stories:
+      - US-501
+      - US-502
+      - US-503
+      - US-504
+      - US-505
+      - US-506
+      - US-507
+      - US-508
+      - US-509
+      - US-510
+      - US-511
+      - US-512
+      - US-513
 stories:
   - id: US-001
     title: Create a new work session scoped to an org/project
@@ -1080,3 +1095,94 @@ stories:
     priority: should-have
     complexity: M
     file: US-114-admin-reuse-of-wizard-and-picker.md
+  - id: US-501
+    title: Conventions browser reference shell with sticky grouped sidebar and on-this-page TOC
+    personas: [P-010, P-001]
+    epic: Conventions Site Rework
+    priority: must-have
+    complexity: M
+    file: US-501-reference-shell-sticky-sidebar-toc.md
+  - id: US-502
+    title: Reference detail page header with breadcrumb, element badge, description, tag chips, and children
+    personas: [P-010, P-001]
+    epic: Conventions Site Rework
+    priority: must-have
+    complexity: S
+    file: US-502-reference-detail-page-header.md
+  - id: US-503
+    title: Attributes table on every reference page
+    personas: [P-010, P-001]
+    epic: Conventions Site Rework
+    priority: must-have
+    complexity: M
+    file: US-503-reference-attributes-table.md
+  - id: US-504
+    title: Source and rendered example panes with source-provenance footer
+    personas: [P-010, P-001]
+    epic: Conventions Site Rework
+    priority: must-have
+    complexity: M
+    file: US-504-reference-source-render-panes.md
+  - id: US-505
+    title: Getting-started guide for NPL
+    personas: [P-008, P-010]
+    epic: Conventions Site Rework
+    priority: must-have
+    complexity: M
+    file: US-505-getting-started-guide.md
+  - id: US-506
+    title: DB-driver and VFS-mount integration instructions with download and view-source links
+    personas: [P-001, P-010]
+    epic: Conventions Site Rework
+    priority: should-have
+    complexity: M
+    file: US-506-db-driver-vfs-mount-instructions.md
+  - id: US-507
+    title: Propose wizard voice capture via tobor-kit voice components
+    personas: [P-010, P-001]
+    epic: Conventions Site Rework
+    priority: should-have
+    complexity: L
+    file: US-507-propose-wizard-voice-capture.md
+  - id: US-508
+    title: Propose wizard turns capture into a reviewable convention proposal draft
+    personas: [P-010, P-001]
+    epic: Conventions Site Rework
+    priority: should-have
+    complexity: M
+    file: US-508-propose-wizard-proposal-draft.md
+  - id: US-509
+    title: Data-driven example-prompt carousel on the public site
+    personas: [P-008, P-010]
+    epic: Conventions Site Rework
+    priority: should-have
+    complexity: M
+    file: US-509-example-prompt-carousel.md
+  - id: US-510
+    title: Every carousel example shows paired non-lingo and lingo versions
+    personas: [P-008, P-010]
+    epic: Conventions Site Rework
+    priority: must-have
+    complexity: S
+    file: US-510-example-paired-versions.md
+  - id: US-511
+    title: Every carousel example links to its public eval run on evalonomi.com
+    personas: [P-008, P-010]
+    epic: Conventions Site Rework
+    priority: should-have
+    complexity: S
+    file: US-511-example-eval-links.md
+  - id: US-512
+    title: Login page purge of dead auth modes and fake provider buttons
+    personas: [P-008, P-001]
+    epic: Conventions Site Rework
+    priority: must-have
+    complexity: S
+    file: US-512-login-purge-dead-auth-modes.md
+  - id: US-513
+    title: Login page agent-kit reference-links block pointing to agentonomi.com
+    personas: [P-008]
+    epic: Conventions Site Rework
+    priority: should-have
+    complexity: S
+    file: US-513-login-agent-kit-reference-links.md

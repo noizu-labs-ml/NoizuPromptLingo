@@ -44,3 +44,8 @@ personas:
     archetype: The Endpoint Composer
     segment: primary
     file: P-009-endpoint-composer.md
+  - id: P-010
+    name: Mika Osei
+    archetype: The Prompt Author
+    segment: primary
+    file: P-010-prompt-author.md
